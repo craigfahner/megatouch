@@ -22,7 +22,7 @@ const io = require('socket.io')(server);
 
 io.on('connection', (socket) => { 
   socket.on('touchChange', (data) => {
-    console.log(data);
+    //console.log(data);
     socket.broadcast.emit('incomingTouch', data);    
   });
 });

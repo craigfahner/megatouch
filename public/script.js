@@ -8,14 +8,14 @@ let handPose; // variable to store the model
 let video; // variable to store video frames
 let hands = []; // array to store hand poses (up to 2)
 
-let myX = -1;
+let myX = -1; // storing my own hand position (-1 means no hand tracked)
 let myY = -1;
 
-let theirX = -1;
+let theirX = -1; // variables to store other person's hand position if it is received
 let theirY = -1;
 
 
-socket.on("incomingTouch", (data) => {
+socket.on("incomingTouch", (data) => { // receives other person's hand position
   theirX = data.x;
   theirY = data.y;
 });
@@ -23,7 +23,7 @@ socket.on("incomingTouch", (data) => {
 function sendPos() {
   let x = myX;
   let y = myY;
-  socket.emit("touchChange", { x, y }); // sends an object containing those 4 fields
+  socket.emit("touchChange", { x, y }); // sends my own hand position
 }
 
 // --- p5JS stuff ---
@@ -59,17 +59,14 @@ function draw() {
     circle(indexTip.x, indexTip.y, 20);
     myX = indexTip.x;
     myY = indexTip.y;
-    sendPos();
   } else {
     myX = -1;
     myY = -1;
-    sendPos();
   }
+  sendPos(); // send my hand position
+
   // draw other person's fingertip
-
   if(theirX>-1 && theirY > -1){
-
-
     fill("red");
     circle(theirX,theirY, 20);
   }
