@@ -2,7 +2,7 @@ const path = require('path');
 const express = require("express");
 const app = express();
 const server = require('http').Server(app);
-const port = 3000;
+const port = process.env.PORT || 3333;   
 
 server.listen(port, () => {
   console.log('server is listening on port ' + port);
@@ -22,10 +22,7 @@ const io = require('socket.io')(server);
 
 io.on('connection', (socket) => { 
   socket.on('touchChange', (data) => {
-    //console.log(data);
+    console.log(data);
     socket.broadcast.emit('incomingTouch', data);    
-  });
-  socket.on('disconnect', (reason) => {
-    socket.broadcast.emit('removeTouch', socket.id);
   });
 });
